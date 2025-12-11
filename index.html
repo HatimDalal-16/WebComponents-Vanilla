@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head lang="en">
+    <title>My Web Page</title>
+    <script type="module" defer src="/components/mostbasic.js"></script>
+    <script type="module" src="/components/ui-button.js"></script>
+    <script type="module" src="/components/ui-counter.js"></script>
+    <script type="module" src="/components/ui-counterv2.js"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+        padding: 2rem;
+      }
+      h2 {
+        margin-top: 2rem;
+      }
+      .demo-box {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+      .ui-counter-colored {
+          color: chocolate;      
+          font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Most basic web component</h1>
+      <most-basic>Test123</most-basic>
+    </div>
+    <div>
+      <h1>UI Button component (By default Shadow DOM)</h1>
+      <div class="demo-box">
+        <ui-button variant="primary" size="md" id="saveBtn">Primary</ui-button>
+        <ui-button variant="secondary" size="sm" id="cancelBtn"
+          >Cancel</ui-button
+        >
+        <ui-button variant="danger" size="lg" disabled id="deleteBtn"
+          >Delete</ui-button
+        >
+      </div>
+    </div>
+    <div>
+      <h1>UI Counter (Optional Shadow DOM)</h1>
+      <div class="ui-counter-colored">
+        <h2>UI Counter component (With Shadow DOM)</h2>
+        <div class="demo-box">
+          <ui-counter start="5" min="0" max="10" shadow id="counterShadow"></ui-counter>
+        </div>
+      </div>
+      <div class="ui-counter-colored">
+        <h2>UI Counter component (Without Shadow DOM)</h2>
+        <div class="demo-box">
+          <ui-counter start="10" id="counterNoShadow"></ui-counter>
+      </div>
+      <div>
+        <h2>UI Counter component but having ui-button component as buttons</h2>
+        <div class="demo-box">
+            <ui-counter-v2 shadow></ui-counter-v2>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
